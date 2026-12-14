@@ -1,13 +1,19 @@
+# Local context & raw assets (not deployed)
+context/
+
 # Dependencies
 node_modules/
 __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
 
 # Build output
 dist/
 .vercel/
+coverage/
+*.log
 
 # Secrets & local env
 .env
@@ -17,3 +23,5 @@ dist/
 # OS / Editor
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
