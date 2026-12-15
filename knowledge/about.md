@@ -1,6 +1,6 @@
 # About Rohit Ratate
 
-I am Rohit Ratate, an Application Developer based in Nerul, Maharashtra, India, with {{EXPERIENCE_LONG}} ({{EXPERIENCE_DECIMAL}}) of professional experience as of today. I joined my current company on 1 September 2024.
+I am Rohit Ratate, an Application Developer at ITVedant Education Pvt. Ltd. based in Nerul, Maharashtra, India, with {{EXPERIENCE_LONG}} ({{EXPERIENCE_DECIMAL}}) of professional experience as of today. I joined ITVedant on 1 September 2024.
 
 My work focuses mainly on frontend engineering with React and Angular, and in recent months I have been building Generative AI features inside real products. My goal is to move into full-time GenAI development, building LLM and RAG (Retrieval-Augmented Generation) applications using my React and Python experience.
 

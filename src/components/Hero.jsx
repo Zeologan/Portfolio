@@ -91,10 +91,13 @@ export default function Hero({ onOpenChat }) {
             <div className="relative rounded-3xl overflow-hidden card-surface p-2 shadow-2xl shadow-black/60">
               <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#23262F] to-[#14161B] aspect-[4/5]">
                 <img
-                  src="/images/hero-portrait.png"
+                  src="/images/hero-portrait.jpg"
                   alt="Rohit Ratate portrait"
+                  width={720}
+                  height={900}
                   className="w-full h-full object-cover object-top contrast-[1.03] saturate-[0.95]"
                   loading="eager"
+                  fetchPriority="high"
                 />
                 <div
                   aria-hidden="true"

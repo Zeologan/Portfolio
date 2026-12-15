@@ -1,6 +1,6 @@
-import Reveal from "./Reveal.jsx";
-import { getExperience } from "../utils/experience.js";
 import { JOURNEY_STEPS } from "../data/portfolioContent.js";
+import { getExperience } from "../utils/experience.js";
+import Reveal from "./Reveal.jsx";
 
 function StatTile({ value, label, sublabel }) {
   return (
@@ -63,6 +63,8 @@ export default function About() {
             <img
               src="/images/about-candid.jpg"
               alt="Rohit Ratate candid photo"
+              width={800}
+              height={533}
               className="w-full h-full object-cover object-[54%_22%] scale-[1.12] group-hover:scale-[1.15] transition-transform duration-500"
               loading="lazy"
             />

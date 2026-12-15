@@ -1,4 +1,5 @@
-import { Sparkles, FileDown } from "lucide-react";
+import { useState } from "react";
+import { Sparkles, FileDown, Menu, X } from "lucide-react";
 import { profile } from "../config/profile.js";
 
 const NAV_LINKS = [
@@ -10,11 +11,13 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar({ onOpenChat }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
-    <header className="fixed top-4 inset-x-0 z-40 px-4 flex justify-center pointer-events-none">
+    <header className="fixed top-4 inset-x-0 z-40 px-4 flex flex-col items-center pointer-events-none">
       <nav
         aria-label="Primary navigation"
-        className="glass-pill pointer-events-auto flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-full shadow-lg shadow-black/40 max-w-full overflow-x-auto"
+        className="glass-pill pointer-events-auto flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-full shadow-lg shadow-black/40 max-w-full"
       >
         <a
           href="#top"
@@ -54,8 +57,37 @@ export default function Navbar({ onOpenChat }) {
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Ask AI</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="md:hidden p-1.5 rounded-full text-[#9CA3AF] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            {mobileOpen ? (
+              <X className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Menu className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </nav>
+
+      {mobileOpen && (
+        <div className="md:hidden glass-pill pointer-events-auto mt-2 w-56 rounded-2xl p-2 shadow-xl shadow-black/50 flex flex-col gap-1">
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="text-sm font-medium text-[#F4F4F5] hover:text-[#FF6B2C] hover:bg-white/5 px-3 py-2 rounded-xl transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      )}
     </header>
   );
 }

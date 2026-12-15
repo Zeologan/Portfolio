@@ -6,14 +6,13 @@ import math
 import os
 import time
 from google import genai
-from google.genai import types
 
 try:
     from api.experience import get_experience, load_profile
 except ImportError:
     from experience import get_experience, load_profile
 
-TOP_K = 4
+TOP_K = 6
 CHAT_MAX_LEN = 500
 FIT_MAX_LEN = 3000
 RATE_LIMIT_MAX_REQ = 15
@@ -119,7 +118,7 @@ def answer_query(query: str, mode: str = "chat") -> tuple[str, list[str]]:
     resp = client.models.generate_content(
         model=chat_model,
         contents=prompt,
-        config=types.GenerateContentConfig(
+        config=genai.types.GenerateContentConfig(
             system_instruction=system_instruction,
             temperature=0.2,
         ),
@@ -139,10 +138,9 @@ class handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         client_ip = (
-            self.headers.get("x-forwarded-for", "").split(",")[0].strip()
-            or self.client_address[0]
-            if self.client_address
-            else "unknown"
+            self.headers.get("x-vercel-forwarded-for", "").split(",")[0].strip()
+            or self.headers.get("x-real-ip", "").strip()
+            or (self.client_address[0] if self.client_address else "unknown")
         )
         if _is_rate_limited(client_ip):
             return self._send(
@@ -154,21 +152,34 @@ class handler(BaseHTTPRequestHandler):
 
         try:
             length = int(self.headers.get("Content-Length", 0))
-            data = json.loads(self.rfile.read(length) or b"{}")
-            mode = str(data.get("mode", "chat")).strip().lower()
-            if mode not in ("chat", "fit"):
-                mode = "chat"
+            raw_body = self.rfile.read(length) if length > 0 else b"{}"
+            data = json.loads(raw_body)
+            if not isinstance(data, dict):
+                raise ValueError("JSON body must be an object.")
+        except (ValueError, json.JSONDecodeError):
+            return self._send(400, {"error": "Invalid JSON request body."})
 
-            message = str(data.get("message", "")).strip()
-            max_len = CHAT_MAX_LEN if mode == "chat" else FIT_MAX_LEN
-            if not message or len(message) > max_len:
-                return self._send(
-                    400,
-                    {
-                        "error": f"Please enter text between 1 and {max_len} characters."
-                    },
-                )
+        raw_mode = data.get("mode", "chat")
+        if not isinstance(raw_mode, str):
+            return self._send(400, {"error": "Invalid mode. Expected 'chat' or 'fit'."})
+        mode = raw_mode.strip().lower()
+        if mode not in ("chat", "fit"):
+            return self._send(400, {"error": "Invalid mode. Expected 'chat' or 'fit'."})
 
+        raw_message = data.get("message")
+        if not isinstance(raw_message, str):
+            return self._send(400, {"error": "Message must be a non-empty string."})
+        message = raw_message.strip()
+        max_len = CHAT_MAX_LEN if mode == "chat" else FIT_MAX_LEN
+        if not message or len(message) > max_len:
+            return self._send(
+                400,
+                {
+                    "error": f"Please enter text between 1 and {max_len} characters."
+                },
+            )
+
+        try:
             text, sources = answer_query(message, mode=mode)
             return self._send(200, {"answer": text, "sources": sources})
         except Exception as exc:
