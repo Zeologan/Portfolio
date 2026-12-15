@@ -7,6 +7,7 @@ import About from "./components/About.jsx";
 import Skills from "./components/Skills.jsx";
 import Projects from "./components/Projects.jsx";
 import Experience from "./components/Experience.jsx";
+import Awards from "./components/Awards.jsx";
 import Contact from "./components/Contact.jsx";
 import ChatWidget from "./components/ChatWidget.jsx";
 import { profile } from "./config/profile.js";
@@ -43,6 +44,7 @@ export default function App() {
           <Skills />
           <Projects />
           <Experience />
+          <Awards />
         </main>
         <Contact onOpenChat={() => setIsChatOpen(true)} />
         <ChatWidget

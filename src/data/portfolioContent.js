@@ -190,3 +190,30 @@ export const RECRUITER_FAQ = [
     a: "Deepening my hands-on work in RAG systems, vector databases, evaluation pipelines, and production LLM applications.",
   },
 ];
+
+export const AWARDS = [
+  {
+    id: "knowledge-architect-2025",
+    title: "Knowledge Architect",
+    type: "Annual Award",
+    period: "2025",
+    summary: "Recognized at the ITVedant Annual Awards for technical ownership and delivery.",
+    image: "/images/award-2025.jpg",
+  },
+  {
+    id: "star-performer-aug-2025",
+    title: "Star Performer",
+    type: "Monthly Award",
+    period: "August 2025",
+    summary: "Recognized as Star Performer of the Month for an exceptional demo of skill.",
+    image: "/images/award-star-performer.jpg",
+  },
+  {
+    id: "knowledge-architect-2026",
+    title: "Knowledge Architect",
+    type: "Annual Award",
+    period: "2026",
+    summary: "Consecutive Annual Award recognition at ITVedant for sustained engineering impact.",
+    image: "/images/award-2026.jpg",
+  },
+];

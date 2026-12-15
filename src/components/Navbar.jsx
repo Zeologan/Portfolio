@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
+  { label: "Awards", href: "#awards" },
   { label: "Contact", href: "#contact" },
 ];
 
